@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Catalogue de costumes pour hommes : commandez directement sur WhatsApp.">
+<meta name="theme-color" content="#1A1816">
+<title>Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Thème « Élégance Classique » : noir, blanc, gris + terre (brun, beige) ===== */
+:root{
+  --noir:#1A1816; --blanc:#fff; --papier:#FAF8F5; --gris:#6B6761;
+  --trait:#E7E2DB; --beige:#EDE4D8; --accent:#7A5A3E; --bord:#8A8378;
+  --titres:Montserrat,"Segoe UI",system-ui,sans-serif;
+  --texte:Poppins,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html.verrou{overflow:hidden}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:rgba(122,90,62,.18)}
+body{font-family:var(--texte);background:var(--blanc);color:var(--noir);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--noir);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* --- En-tête (slogan placé sous le nom de la boutique) --- */
+.haut{position:sticky;top:0;z-index:20;background:var(--blanc);border-bottom:1px solid var(--trait)}
+.haut-in{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marque{display:flex;align-items:center;gap:12px;min-width:0}
+.marque img{width:42px;height:42px;object-fit:cover;border-radius:50%;flex:none}
+.marque-texte{display:flex;flex-direction:column;min-width:0}
+#nom-boutique{font-family:var(--titres);font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+.slogan-haut{font-family:var(--texte);font-weight:400;font-size:.72rem;color:var(--gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.droite{display:flex;align-items:center;gap:16px;flex:none}
+.lien-wa{font:inherit;font-size:.8rem;color:var(--noir);text-decoration:none;background:none;border:0;border-bottom:1px solid var(--noir);padding:0 0 2px;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
+.lien-wa:hover{color:var(--accent);border-color:var(--accent)}
+@media(min-width:520px){
+  .marque img{width:46px;height:46px}
+  #nom-boutique{font-size:.95rem;letter-spacing:.22em}
+  .slogan-haut{font-size:.82rem}
+  .droite{gap:24px}
+  .lien-wa{font-size:.85rem}
+}
+
+/* --- Nouveautés --- */
+.hero{position:relative;overflow:hidden;background:var(--papier)}
+.hero-fond{position:absolute;left:0;width:100%;top:34%;height:140%;background:var(--beige);will-change:transform}
+.hero-in{position:relative;z-index:1;max-width:1120px;margin:auto;padding:56px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.hero-texte{will-change:transform}
+.hero-texte>*{animation:monte .9s ease both}
+.hero-texte>:nth-child(2){animation-delay:.15s}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-family:var(--titres);font-weight:300;font-size:clamp(2.15rem,7.8vw,4.3rem);line-height:1.08;letter-spacing:-.015em;margin-left:-2px}
+.lien-sobre{display:inline-block;margin-top:28px;font-size:.9rem;text-decoration:none;border-bottom:1px solid var(--noir);padding-bottom:3px;transition:color .3s,border-color .3s}
+.lien-sobre:hover{color:var(--accent);border-color:var(--accent)}
+@media(min-width:860px){
+  .hero-fond{left:44%;width:56%;top:-15%;height:130%}
+  .hero-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:64px;padding:96px 20px 104px}
+}
+
+/* --- Carrousel --- */
+.carrousel{width:100%;max-width:440px;justify-self:center}
+.piste{display:flex;list-style:none;padding:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.piste::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start}
+.legende{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 2px 10px}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:18px}
+.ctrl button{width:38px;height:38px;border:1px solid var(--bord);background:transparent;border-radius:50%;cursor:pointer;font-size:1.1rem;line-height:1;color:var(--noir);transition:background .3s,color .3s,border-color .3s}
+.ctrl button:hover{background:var(--noir);color:var(--blanc);border-color:var(--noir)}
+.compteur{font-size:.85rem;color:var(--gris);min-width:3.5em;text-align:center}
+
+/* --- Photos, noms, prix, boutons --- */
+.ouvrir{display:block;text-decoration:none}
+.slide-photo{
+  position:relative;
+  aspect-ratio:1/1;
+  background:transparent;
+  overflow:hidden;
+}
+.slide-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.photo{
+  position:relative;
+  aspect-ratio:1/1;
+  background:#FFFFFF;
+  overflow:hidden;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),filter .4s ease;
+}
+@media(hover:hover){.carte:hover .photo img,.slide:hover .slide-photo img,.sim-item:hover .photo img{transform:scale(1.03)}}
+.vide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--titres);font-weight:300;font-size:3.5rem;color:var(--bord)}
+.epuise .photo img,.epuise .slide-photo img{opacity:.45}
+.etiquette{position:absolute;left:0;bottom:0;background:var(--blanc);color:var(--noir);font-size:.75rem;padding:6px 12px}
+.nom{font-weight:500;font-size:.95rem;line-height:1.35}
+.nom a{text-decoration:none}
+.nom a:hover{text-decoration:underline;text-underline-offset:3px}
+.prix{font-size:.9rem;color:var(--accent);font-weight:500;white-space:nowrap}
+
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:inherit;font-size:.85rem;padding:11px 10px;border:1px solid var(--noir);color:var(--noir);background:transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--blanc)}
+.btn.plein{background:var(--noir);border-color:var(--noir);color:var(--blanc)}
+.btn.plein:hover{background:var(--accent);border-color:var(--accent);color:var(--blanc)}
+.btn.panier-gris{background:var(--gris);border-color:var(--gris);color:var(--blanc)}
+.btn.panier-gris:hover{background:var(--noir);border-color:var(--noir);color:var(--blanc)}
+.btn.btn-plus{background:transparent;border:0;color:var(--noir);font-size:1.5rem;font-weight:400;line-height:1;padding:0}
+.btn.btn-plus:hover{background:transparent;border:0;color:var(--accent)}
+.btn[aria-disabled=true]{border-color:var(--trait);background:transparent;color:var(--gris);pointer-events:none}
+
+.actions{display:grid;gap:8px;margin-top:6px}
+.actions.deux{grid-template-columns:1fr 1fr}
+.actions.compact{grid-template-columns:minmax(0,1fr) 36px;gap:4px}
+.lien-texte{font:inherit;font-size:.85rem;background:none;border:0;padding:0;color:var(--noir);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.lien-texte:hover{color:var(--accent)}
+
+/* --- Collection & Filtres --- */
+.collection{max-width:1120px;margin:auto;padding:64px 20px 88px}
+.collection-haut{display:flex;flex-direction:column;gap:12px}
+.recherche-zone{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:100%}
+.titre-ligne{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+h2{font-family:var(--titres);font-weight:300;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.01em}
+.outils{display:flex;flex-direction:column;gap:18px;margin:24px 0 36px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;width:100%;padding-bottom:14px;border-bottom:1px solid var(--trait)}
+.chip{flex:none;border:0;border-bottom:1px solid transparent;background:none;font:inherit;font-size:.92rem;padding:4px 0;color:var(--gris);cursor:pointer;transition:color .3s,border-color .3s}
+.chip:hover{color:var(--noir)}
+.chip[aria-pressed=true]{color:var(--noir);border-bottom-color:var(--noir)}
+
+.select-filtre{border:0;border-bottom:1px solid var(--bord);background:transparent;font:inherit;font-size:.88rem;padding:8px 18px 8px 2px;color:var(--noir);border-radius:0;cursor:pointer;width:100%;max-width:240px}
+.select-filtre:focus{outline:none;border-bottom-color:var(--noir)}
+.recherche{position:relative;width:100%;max-width:240px}
+.recherche svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--gris);fill:none;stroke-width:1.6;pointer-events:none}
+input[type=search]{width:100%;border:0;border-bottom:1px solid var(--bord);background:transparent;font:inherit;font-size:.9rem;padding:8px 2px 8px 24px;color:var(--noir);border-radius:0;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+input[type=search]::placeholder{color:var(--gris)}
+
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 14px;list-style:none;padding:0}
+@media(min-width:700px){.grille{grid-template-columns:repeat(3,1fr);gap:56px 28px}}
+.carte{display:flex;flex-direction:column;animation:fondu .6s ease both;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+.infos{display:flex;flex-direction:column;gap:4px;padding-top:14px;flex:1}
+.desc{font-size:.8rem;color:var(--gris);flex:1;margin-bottom:10px}
+.message{text-align:center;color:var(--gris);padding:40px 0}
+
+/* --- Fenêtres (fiche produit, panier, partage) --- */
+dialog{border:0;padding:0;color:var(--noir);background:var(--blanc);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(26,24,22,.55)}
+.croix{width:40px;height:40px;border:1px solid var(--trait);background:var(--blanc);border-radius:50%;cursor:pointer;font-size:1.4rem;line-height:1;color:var(--noir);flex:none}
+.croix:hover{border-color:var(--noir)}
+
+#modal{inset:0;margin:0;width:100%;height:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+#modal .croix{position:sticky;top:10px;z-index:3;display:block;margin:10px 10px -50px auto}
+.m-corps{display:grid;grid-template-columns:minmax(0,1fr)}
+.m-infos{padding:28px 24px 36px;display:flex;flex-direction:column;gap:10px}
+.m-infos h2{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15}
+.m-prix{font-size:1.15rem;color:var(--accent);font-weight:500}
+.m-cat{font-size:.85rem;color:var(--gris)}
+.m-cat a{text-underline-offset:3px}
+.m-desc{color:var(--gris);font-size:.95rem;margin:6px 0 10px}
+.m-infos .actions{margin-top:8px}
+.m-liens{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px}
+.m-sim{padding:36px 24px 44px;border-top:1px solid var(--trait)}
+.m-sim h3{font-family:var(--titres);font-weight:300;font-size:1.4rem;margin-bottom:24px}
+.sim-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 14px;list-style:none;padding:0}
+.sim-item .nom{margin-top:10px;font-size:.85rem}
+.sim-item .prix{font-size:.8rem}
+@media(min-width:860px){
+  #modal{inset:0;margin:auto;width:min(1000px,94vw);height:auto;max-height:92vh}
+  .m-corps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:48px 48px 40px}
+  .m-infos{padding:8px 0 0;justify-content:center}
+  .m-sim{padding:36px 48px 48px}
+  .sim-grille{grid-template-columns:repeat(4,1fr);gap:28px 20px}
+}
+
+#panier{inset:0 0 0 auto;margin:0 0 0 auto;width:min(420px,100%);height:100%;height:100dvh}
+#panier[open]{display:flex;flex-direction:column;animation:entre .3s ease}
+@keyframes entre{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.tiroir-tete{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--trait)}
+.tiroir-tete h2{font-size:1.5rem}
+.vide-msg{padding:32px 20px;color:var(--gris)}
+.panier-liste{list-style:none;padding:0 20px;flex:1;overflow-y:auto;overscroll-behavior:contain}
+.ligne{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--trait)}
+.ligne .mini{width:64px;aspect-ratio:1/1;background:#FFFFFF;border:1px solid var(--trait);overflow:hidden}
+.ligne .mini img{width:100%;height:100%;object-fit:contain;display:block}
+.ligne .nom{font-size:.9rem}
+.ligne-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.qte{display:inline-flex;align-items:center;border:1px solid var(--trait)}
+.qte button{width:32px;height:32px;border:0;background:none;font-size:1.1rem;cursor:pointer;color:var(--noir)}
+.qte button:hover{background:var(--beige)}
+.qte span{min-width:28px;text-align:center;font-size:.9rem}
+.panier-pied{padding:18px 20px 24px;border-top:1px solid var(--trait);display:flex;flex-direction:column;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total strong{font-weight:500}
+
+#partage{inset:0;margin:auto;width:min(380px,92vw);padding:24px;border-radius:2px}
+#partage h2{font-size:1.4rem;margin-bottom:6px}
+.partage-corps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.partage-corps input{width:100%;border:1px solid var(--trait);padding:10px;font:inherit;font-size:.8rem;color:var(--gris);background:var(--papier)}
+.partage-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.partage-texte{color:var(--gris);font-size:.88rem;margin-top:2px}
+.partage-corps .btn{min-height:46px}
+.partage-info{font-size:.82rem;color:var(--gris);min-height:1.3em}
+
+/* --- Pied de page --- */
+.pied{background:var(--noir);color:var(--blanc);padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.pied .lien-texte{color:var(--blanc);font-size:.88rem;text-align:center}
+.pied .lien-texte:hover{color:var(--beige)}
+.signature{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:.8rem;letter-spacing:.04em}
+.badge-logo{display:inline-flex;background:var(--blanc);border-radius:6px;padding:4px 8px}
+.badge-logo img{height:28px;width:auto;display:block}
+
+/* --- Optimisation mobile-first & confort tactile --- */
+button, a, select, input { touch-action: manipulation; }
+@media(max-width:699px){
+  /* En-tête : nom sur 2 lignes, boutons faciles à toucher */
+  .haut-in{padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));gap:6px}
+  .marque{gap:9px}
+  .marque img{width:38px;height:38px}
+  #nom-boutique{font-size:.7rem;letter-spacing:.08em;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+  .slogan-haut{font-size:.68rem}
+  .droite{gap:0}
+  .lien-wa{font-size:.8rem;min-height:44px;min-width:44px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+  /* Nouveautés */
+  .hero-in{padding:36px max(16px,env(safe-area-inset-right)) 44px max(16px,env(safe-area-inset-left));gap:26px}
+  h1{font-size:clamp(1.95rem,8.4vw,2.6rem);margin-left:0}
+  .lien-sobre{margin-top:10px;font-size:.88rem;padding:12px 0 4px}
+  .carrousel{max-width:100%}
+  .legende{padding:12px 2px 8px;gap:8px}
+  .legende .nom{font-size:.92rem}
+  .legende .prix{font-size:.88rem}
+  .ctrl{margin-top:14px;justify-content:center;gap:18px}
+  .ctrl button{width:44px;height:44px}
+
+  /* Collection, recherche, catégories */
+  .collection{padding:40px max(14px,env(safe-area-inset-right)) 64px max(14px,env(safe-area-inset-left))}
+  .collection-haut{gap:14px}
+  .recherche-zone{align-items:stretch}
+  .recherche, .select-filtre{max-width:100%;width:100%}
+  input[type=search], .select-filtre{font-size:16px;min-height:44px;padding-top:10px;padding-bottom:10px}
+  .titre-ligne h2{font-size:clamp(1.65rem,6.5vw,2.1rem)}
+  .outils{margin:14px 0 24px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:20px;padding-bottom:4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{font-size:.9rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;white-space:nowrap}
+  #badge-panier{margin-left:.3em}
+
+  /* Cartes produit */
+  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .infos{padding-top:10px}
+  .nom{font-size:.86rem;line-height:1.3}
+  .prix{font-size:.84rem}
+  .desc{font-size:.75rem;line-height:1.35;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .btn{font-size:.82rem;padding:10px 6px;min-height:44px}
+  .actions.compact{grid-template-columns:minmax(0,1fr) 44px;gap:6px}
+  .btn.btn-plus{font-size:1.5rem;min-height:44px;border:1px solid var(--bord)}
+  .btn.btn-plus:hover{border:1px solid var(--accent)}
+
+  /* Fiche produit : photo moins haute pour voir les boutons sans défiler */
+  .croix{width:44px;height:44px}
+  #modal .croix{margin:10px 10px -54px auto}
+  #m-photo .photo{aspect-ratio:auto;height:min(100vw,56vh);height:min(100vw,56dvh)}
+  .m-infos{padding:20px 16px 28px}
+  .m-infos .actions.deux{grid-template-columns:1fr;gap:10px}
+  .m-liens{gap:0 20px;margin-top:8px}
+  .m-liens .lien-texte{min-height:44px;display:inline-flex;align-items:center;font-size:.9rem}
+  .m-sim{padding:28px 16px 36px}
+
+  /* Panier */
+  .tiroir-tete{padding:12px 16px 12px 20px}
+  .qte button{width:40px;height:40px}
+  .panier-pied{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
+  /* Partage : volet qui monte du bas de l'écran */
+  #partage{inset:auto 0 0 0;margin:0;width:100%;max-width:100%;padding:16px 18px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+  #partage[open]{animation:feuille .28s ease}
+
+  /* Pied de page */
+  .pied{padding:28px 16px calc(36px + env(safe-area-inset-bottom));gap:6px}
+  .pied .lien-texte{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:.92rem}
+}
+@keyframes feuille{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
+
+@media(prefers-reduced-motion:reduce){
+  html,.piste{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="haut">
+  <div class="haut-in" id="entete">
+    <div class="marque" id="marque">
+      <div class="marque-texte">
+        <span id="nom-boutique"></span>
+        <p class="slogan-haut" id="slogan"></p>
+      </div>
+    </div>
+    <div class="droite">
+      <button type="button" class="lien-wa" id="btn-panier" aria-haspopup="dialog">Panier<span id="badge-panier" hidden> (<span id="nb-panier"></span>)</span></button>
+      <a class="lien-wa" id="btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="nouveautes" aria-labelledby="titre-nouveautes">
+  <div class="hero-fond" data-v="0.25" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-texte" data-v="0.1">
+      <h1 id="titre-nouveautes">Nouveautés</h1>
+      <a class="lien-sobre" href="#collection">Voir toute la collection</a>
+    </div>
+    <div class="carrousel" id="carrousel" role="region" aria-roledescription="carrousel" aria-label="Nouveautés" hidden>
+      <ul class="piste" id="piste"></ul>
+      <div class="ctrl" id="ctrl">
+        <button type="button" id="prec" aria-label="Produit précédent">&#8249;</button>
+        <span class="compteur" id="compteur" aria-live="polite"></span>
+        <button type="button" id="suiv" aria-label="Produit suivant">&#8250;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="collection" id="collection">
+  <div class="collection-haut">
+    <div class="recherche-zone" id="recherche-zone">
+      <div class="recherche">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5 15 15"/></svg>
+        <input type="search" id="recherche" placeholder="Rechercher par nom, taille..." aria-label="Rechercher un produit" autocomplete="off">
+      </div>
+      <select id="filtre-combine" class="select-filtre" aria-label="Filtrer et trier les produits" hidden>
+        <option value="defaut">Filtres & tri : par défaut</option>
+      </select>
+    </div>
+    <div class="titre-ligne">
+      <h2>La collection</h2>
+    </div>
+  </div>
+  <div class="outils">
+    <div class="chips" id="categories" role="group" aria-label="Catégories"></div>
+  </div>
+  <ul class="grille" id="grille"></ul>
+  <p class="message" id="aucun" hidden>Aucun produit trouvé. Essayez un autre mot ou un autre filtre.</p>
+</main>
+
+<footer class="pied">
+  <button type="button" class="lien-texte" id="partager-cat">Partager le catalogue</button>
+  <div class="signature">
+    <span class="badge-logo"><img src="images/logo2.webp" alt="Logo Nautilus LAB" loading="lazy" onerror="this.onerror=null;this.src='images/logo2.png'"></span>
+    <span>Site web réalisé par Nautilus LAB</span>
+  </div>
+</footer>
+
+<!-- Fiche produit (gros plan, détails, produits similaires) -->
+<dialog id="modal" aria-labelledby="m-nom">
+  <button type="button" class="croix" id="m-fermer" aria-label="Fermer la fiche produit">&times;</button>
+  <div class="m-corps">
+    <div id="m-photo"></div>
+    <div class="m-infos">
+      <h2 id="m-nom"></h2>
+      <p class="m-prix" id="m-prix"></p>
+      <p class="m-cat"><a id="m-cat" href="#"></a></p>
+      <p class="m-desc" id="m-desc"></p>
+      <div id="m-actions"></div>
+      <div class="m-liens">
+        <button type="button" class="lien-texte" id="m-partager">Partager ce produit</button>
+        <button type="button" class="lien-texte" id="m-voir-panier" hidden></button>
+      </div>
+    </div>
+  </div>
+  <section class="m-sim" id="m-sim" aria-labelledby="m-sim-titre">
+    <h3 id="m-sim-titre">Produits similaires</h3>
+    <ul class="sim-grille" id="m-sim-liste"></ul>
+  </section>
+</dialog>
+
+<!-- Panier -->
+<dialog id="panier" aria-labelledby="panier-titre">
+  <div class="tiroir-tete">
+    <h2 id="panier-titre">Votre panier</h2>
+    <button type="button" class="croix" id="panier-fermer" aria-label="Fermer le panier">&times;</button>
+  </div>
+  <p class="vide-msg" id="panier-vide">Votre panier est vide. Touchez « + » sur un produit pour le retrouver ici.</p>
+  <ul class="panier-liste" id="panier-liste"></ul>
+  <div class="panier-pied" id="panier-pied">
+    <p class="total"><span>Total</span><strong id="panier-total"></strong></p>
+    <a class="btn plein" id="panier-commander" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <button type="button" class="lien-texte" id="panier-vider">Vider le panier</button>
+  </div>
+</dialog>
+
+<!-- Partage -->
+<dialog id="partage" aria-labelledby="partage-titre">
+  <div class="partage-tete">
+    <h2 id="partage-titre">Partager</h2>
+    <button type="button" class="croix" id="partage-fermer" aria-label="Fermer">&times;</button>
+  </div>
+  <p class="partage-texte" id="partage-texte"></p>
+  <div class="partage-corps">
+    <a class="btn plein" id="partage-wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <button type="button" class="btn" id="partage-copier">Copier le lien</button>
+    <button type="button" class="btn" id="partage-natif" hidden>Autres applications…</button>
+    <input type="text" id="partage-lien" readonly aria-label="Lien à partager">
+    <p class="partage-info" id="partage-info" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   PARTIE À MODIFIER POUR CHAQUE COMMERÇANT
+   (tout le reste du fichier ne se touche pas)
+   ===================================================================== */
+
+const BOUTIQUE = {
+  nom: "La Chapelle de la sape",
+  slogan: "S'habiller à moindre coût, c'est possible.",
+  whatsapp: "237652177888",   // indicatif + numéro, sans « + », sans espaces
+  logo: "images/logo.webp",   // ex. : "images/logo.webp" (laisser vide s'il n'y a pas de logo)
+  couleur: "#7A5A3E",         // couleur d'accent (brun)
+  devise: "FCFA",
+  adresse: "",                // adresse du catalogue en ligne en HTTPS, ex. : "https://lachapelledelasape.pages.dev/" (Vide = adresse actuelle)
+  feuille: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHkkw-_qKqK9Q56DdgGz1lL4fTgBpjUxGTvuKKHjMt83av5eooBHY_oJDXds8fA2MwgH0Y-u7nvpO5/pub?gid=616715380&single=true&output=csv"                 // lien CSV du tableur Google. Vide = on utilise la liste PRODUITS ci-dessous
+};
+
+/* Un produit = un bloc entre accolades { }, suivi d'une virgule.
+   - prix : chiffres seulement, sans espace (25000)
+   - taille : optionnel (ex. "44", "L", "44 / 45") — détecté aussi automatiquement dans la description
+   - image : le nom EXACT du fichier dans le dossier "images"
+   - epuise : true si le produit n'est plus disponible, sinon false
+   - nouveau : true pour le faire apparaître dans le carrousel « Nouveautés » (haut de page) */
+let PRODUITS = [
+  { nom: "Costume croisé gris",                            prix: 25000, categorie: "Costumes croisés", taille: "44", description: "Costume uni élégant taille 44",   image: "sape.webp",   epuise: false, nouveau: true },
+  { nom: "Costume croisé bleu",                            prix: 25000, categorie: "Costumes croisés", taille: "44", description: "Costume uni élégant taille 44",   image: "sape2.webp",  epuise: false, nouveau: true },
+  { nom: "Costume droit bleu nuit",                        prix: 25000, categorie: "Costumes droits",  taille: "44", description: "Costume uni élégant taille 44",   image: "sape3.webp",  epuise: false, nouveau: true },
+  { nom: "Costume droit gris",                             prix: 25000, categorie: "Costumes droits",  taille: "44", description: "Costume uni élégant taille 44",   image: "sape8.webp",  epuise: false, nouveau: false },
+  { nom: "Veste blanc cassé et pantalon à rayures",        prix: 25000, categorie: "Costumes mixtes",  taille: "44", description: "Costume mixte élégant taille 44", image: "sape6.webp",  epuise: false, nouveau: false },
+  { nom: "Costume droit marron",                           prix: 25000, categorie: "Costumes droits",  taille: "44", description: "Costume uni élégant taille 44",   image: "sape5.webp",  epuise: false, nouveau: false },
+  { nom: "Veste croisée noire à rayures et pantalon beige", prix: 25000, categorie: "Costumes mixtes", taille: "45", description: "Costume mixte élégant taille 45", image: "sape12.webp", epuise: false, nouveau: false }
+];
+
+/* =====================================================================
+   FONCTIONNEMENT DU CATALOGUE (ne pas modifier)
+   ===================================================================== */
+
+const $ = (id) => document.getElementById(id);
+const nettoyer = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const slug = (t) => nettoyer(String(t || "")).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const formaterPrix = (n) => new Intl.NumberFormat("fr-FR").format(n) + " " + BOUTIQUE.devise;
+const prixTexte = (n) => formaterPrix(n).replace(/[\u202f\u00a0]/g, " ");
+const numeroWA = () => String(BOUTIQUE.whatsapp || "").replace(/\D/g, "");
+const lienWhatsApp = (message) =>
+  "https://wa.me/" + numeroWA() + "?text=" + encodeURIComponent(message);
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const racine = document.documentElement;
+const srcImage = (p) => /^https?:/.test(p.image) ? p.image : "images/" + p.image;
+
+let categorieActive = "Tous";
+let categories = ["Tous"];
+let tailleActive = "Toutes";
+let triActif = "defaut";
+let motCherche = "";
+
+/* Extrait la taille depuis le champ dédié ou depuis la description (ex. "taille 44", "taille XL") */
+function extraireTailles(p) {
+  if (p.taille) {
+    return String(p.taille).split(/[,;/|]+/).map((t) => t.trim()).filter(Boolean);
+  }
+  const m = String(p.description || "").match(/\btaille\s+([a-z0-9]+)\b/i);
+  return m ? [m[1].toUpperCase()] : [];
+}
+
+/* ---------- Identifiants et liens des produits ---------- */
+function preparer() {
+  const vus = new Set();
+  PRODUITS.forEach((p) => {
+    const base = slug((p.image || "").replace(/\.[a-z0-9]+$/i, "")) || slug(p.nom) || "produit";
+    let id = base, n = 2;
+    while (vus.has(id)) id = base + "-" + n++;
+    vus.add(id);
+    p.id = id;
+    p.tailles = extraireTailles(p);
+  });
+}
+
+/* Garantit une URL propre en https:// pour que WhatsApp rende le lien cliquable */
+function lienBase() {
+  if (BOUTIQUE.adresse && /^https?:\/\//i.test(BOUTIQUE.adresse.trim())) {
+    return BOUTIQUE.adresse.trim().split("#")[0].split("?")[0];
+  }
+  const brut = location.href.split("#")[0].split("?")[0];
+  if (/^https?:\/\//i.test(brut)) return brut;
+  return "https://lachapelledelasape.pages.dev/";
+}
+const lienProduit = (p) => lienBase() + "?produit=" + encodeURIComponent(p.id);
+const lienCategorie = (nom) => nom === "Tous" ? lienBase() : lienBase() + "?categorie=" + encodeURIComponent(slug(nom));
+
+/* Message envoyé au vendeur quand on clique sur « Commander » */
+const messageCommande = (p) =>
+  "Bonjour, je voudrais commander le produit " + p.nom + " au prix de " + prixTexte(p.prix) +
+  ".\nVoici le lien du produit :\n" + lienProduit(p) + "\n\nPouvez-vous me confirmer la disponibilité et les détails de la livraison ?";
+
+/* ---------- En-tête ---------- */
+document.title = BOUTIQUE.nom;
+racine.style.setProperty("--accent", BOUTIQUE.couleur);
+$("nom-boutique").textContent = BOUTIQUE.nom;
+$("slogan").textContent = BOUTIQUE.slogan;
+$("btn-whatsapp").href = lienWhatsApp("Bonjour, j’ai vu votre catalogue en ligne.");
+
+if (BOUTIQUE.logo) {
+  const logo = document.createElement("img");
+  logo.src = BOUTIQUE.logo;
+  logo.alt = "Logo " + BOUTIQUE.nom;
+  logo.width = 46; logo.height = 46;
+  logo.onerror = () => logo.remove();
+  $("marque").prepend(logo);
+}
+
+/* ---------- Fenêtres (dialogues) ---------- */
+document.addEventListener("close", () => {
+  racine.classList.toggle("verrou", !!document.querySelector("dialog[open]"));
+}, true);
+function ouvrirDialog(d) {
+  if (!d.open) d.showModal();
+  racine.classList.add("verrou");
+}
+function fermerAuClicExterieur(d) {
+  d.addEventListener("click", (e) => {
+    const r = d.getBoundingClientRect();
+    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+  });
+}
+["modal", "panier", "partage"].forEach((id) => fermerAuClicExterieur($(id)));
+$("m-fermer").onclick = () => $("modal").close();
+$("panier-fermer").onclick = () => $("panier").close();
+$("partage-fermer").onclick = () => $("partage").close();
+
+/* ---------- Boutons de catégories et sélecteur de tailles ---------- */
+function construireCategories() {
+  categories = ["Tous", ...new Set(PRODUITS.map((p) => p.categorie))];
+  $("categories").replaceChildren();
+  categories.forEach((nom) => {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "chip";
+    bouton.textContent = nom;
+    bouton.onclick = () => { categorieActive = nom; majURL(); afficher(); };
+    $("categories").appendChild(bouton);
+  });
+
+  const taillesUniques = [...new Set(PRODUITS.flatMap((p) => p.tailles || []))].sort((a, b) =>
+    a.localeCompare(b, "fr", { numeric: true })
+  );
+  const selectFiltre = $("filtre-combine");
+  selectFiltre.replaceChildren();
+
+  const optDefaut = document.createElement("option");
+  optDefaut.value = "defaut";
+  optDefaut.textContent = "Filtres & tri : par défaut";
+  selectFiltre.appendChild(optDefaut);
+
+  const grpTri = document.createElement("optgroup");
+  grpTri.label = "Trier & disponibilité";
+  [
+    ["nom-asc", "Nom : A → Z"],
+    ["nom-desc", "Nom : Z → A"],
+    ["prix-asc", "Prix : croissant"],
+    ["prix-desc", "Prix : décroissant"],
+    ["dispo", "Disponibles uniquement"],
+    ["nouveautes", "Nouveautés uniquement"]
+  ].forEach(([val, label]) => {
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = label;
+    grpTri.appendChild(opt);
+  });
+  selectFiltre.appendChild(grpTri);
+
+  if (taillesUniques.length > 0) {
+    const grpTailles = document.createElement("optgroup");
+    grpTailles.label = "Filtrer par taille";
+    taillesUniques.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = "taille:" + t;
+      opt.textContent = "Taille " + t;
+      grpTailles.appendChild(opt);
+    });
+    selectFiltre.appendChild(grpTailles);
+  }
+}
+
+/* L'adresse du navigateur suit la catégorie choisie sans planter en local */
+function majURL() {
+  if (!/^https?:$/i.test(location.protocol)) return;
+  try {
+    const url = new URL(location.href);
+    url.hash = "";
+    url.searchParams.delete("produit");
+    if (categorieActive !== "Tous") url.searchParams.set("categorie", slug(categorieActive));
+    else url.searchParams.delete("categorie");
+    history.replaceState(null, "", url.pathname + url.search);
+  } catch (e) {}
+}
+
+/* ---------- Éléments d'un produit ---------- */
+function creerPhoto(p, prioritaire, estSlide = false) {
+  const photo = document.createElement("div");
+  photo.className = estSlide ? "slide-photo" : "photo";
+  const secours = () => {
+    photo.querySelector("img")?.remove();
+    if (!photo.querySelector(".vide")) {
+      const vide = document.createElement("div");
+      vide.className = "vide";
+      vide.textContent = p.nom.charAt(0).toUpperCase();
+      photo.prepend(vide);
+    }
+  };
+  if (p.image) {
+    const img = document.createElement("img");
+    img.src = srcImage(p);
+    img.alt = p.nom;
+    img.width = 500; img.height = 500;
+    img.decoding = "async";
+    if (prioritaire) img.fetchPriority = "high"; else img.loading = "lazy";
+    img.onerror = secours;
+    photo.appendChild(img);
+  } else {
+    secours();
+  }
+  if (p.epuise) {
+    const etiquette = document.createElement("span");
+    etiquette.className = "etiquette";
+    etiquette.textContent = "Épuisé";
+    photo.appendChild(etiquette);
+  }
+  return photo;
+}
+
+/* Photo cliquable : ouvre la fiche du produit */
+function creerPhotoLien(p, prioritaire, estSlide = false) {
+  const lien = document.createElement("a");
+  lien.className = "ouvrir";
+  lien.href = "#produit=" + p.id;
+  lien.setAttribute("aria-label", "Voir le détail : " + p.nom);
+  lien.onclick = (e) => {
+    e.preventDefault();
+    ouvrirProduit(p);
+  };
+  lien.appendChild(creerPhoto(p, prioritaire, estSlide));
+  return lien;
+}
+
+function creerBoutonCommander(p) {
+  const bouton = document.createElement("a");
+  bouton.className = "btn plein";
+  bouton.textContent = "Commander";
+  bouton.target = "_blank";
+  bouton.rel = "noopener";
+  bouton.href = lienWhatsApp(messageCommande(p));
+  return bouton;
+}
+
+function creerBoutonPanier(p, compact = false) {
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "btn " + (compact ? "btn-plus" : "panier-gris");
+  const libelleBase = compact ? "+" : "Ajouter au panier";
+  bouton.textContent = libelleBase;
+  if (compact) {
+    bouton.setAttribute("aria-label", "Ajouter " + p.nom + " au panier");
+    bouton.title = "Ajouter au panier";
+  }
+  bouton.setAttribute("aria-live", "polite");
+  bouton.onclick = () => {
+    ajouterAuPanier(p);
+    bouton.textContent = compact ? "✓" : "Ajouté ✓";
+    clearTimeout(bouton._t);
+    bouton._t = setTimeout(() => { bouton.textContent = libelleBase; }, 1400);
+  };
+  return bouton;
+}
+
+function creerActions(p, mode) {
+  const bloc = document.createElement("div");
+  bloc.className = "actions";
+  if (p.epuise) {
+    const b = document.createElement("span");
+    b.className = "btn";
+    b.setAttribute("aria-disabled", "true");
+    b.textContent = "Épuisé";
+    bloc.append(b);
+    return bloc;
+  }
+  if (mode === "modal") {
+    bloc.classList.add("deux");
+    bloc.append(creerBoutonCommander(p), creerBoutonPanier(p, false));
+  } else {
+    bloc.classList.add("compact");
+    bloc.append(creerBoutonCommander(p), creerBoutonPanier(p, true));
+  }
+  return bloc;
+}
+
+/* Une carte de la collection */
+function creerCarte(p, i) {
+  const carte = document.createElement("li");
+  carte.className = "carte" + (p.epuise ? " epuise" : "");
+  carte.style.setProperty("--i", Math.min(i, 8));
+
+  const infos = document.createElement("div");
+  infos.className = "infos";
+  const titre = document.createElement("h3");
+  titre.className = "nom";
+  const lien = document.createElement("a");
+  lien.href = "#produit=" + p.id;
+  lien.textContent = p.nom;
+  lien.onclick = (e) => {
+    e.preventDefault();
+    ouvrirProduit(p);
+  };
+  titre.appendChild(lien);
+  const prix = document.createElement("p");
+  prix.className = "prix";
+  prix.textContent = formaterPrix(p.prix);
+  const desc = document.createElement("p");
+  desc.className = "desc";
+  desc.textContent = p.description || "";
+
+  infos.append(titre, prix, desc, creerActions(p, "carte"));
+  carte.append(creerPhotoLien(p, false, false), infos);
+  return carte;
+}
+
+/* ---------- Affichage de la collection ---------- */
+function afficher() {
+  document.querySelectorAll(".chip").forEach((c) =>
+    c.setAttribute("aria-pressed", String(c.textContent === categorieActive)));
+  $("partager-cat").textContent = categorieActive === "Tous" ? "Partager le catalogue" : "Partager cette catégorie";
+
+  const mot = nettoyer(motCherche.trim());
+  let liste = PRODUITS.filter((p) => {
+    const okCat = categorieActive === "Tous" || p.categorie === categorieActive;
+    const okTaille = tailleActive === "Toutes" || (p.tailles || []).includes(tailleActive);
+    const okDispo = triActif !== "dispo" || !p.epuise;
+    const okNouveau = triActif !== "nouveautes" || p.nouveau;
+    const texteComplet = nettoyer(
+      p.nom + " " + (p.description || "") + " " + p.categorie + " " + (p.tailles || []).join(" ")
+    );
+    const okMot = !mot || texteComplet.includes(mot);
+    return okCat && okTaille && okDispo && okNouveau && okMot;
+  });
+
+  if (triActif === "nom-asc") {
+    liste = [...liste].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  } else if (triActif === "nom-desc") {
+    liste = [...liste].sort((a, b) => b.nom.localeCompare(a.nom, "fr"));
+  } else if (triActif === "prix-asc") {
+    liste = [...liste].sort((a, b) => a.prix - b.prix);
+  } else if (triActif === "prix-desc") {
+    liste = [...liste].sort((a, b) => b.prix - a.prix);
+  }
+
+  $("grille").replaceChildren(...liste.map(creerCarte));
+  $("aucun").hidden = liste.length > 0;
+}
+
+function majVisibiliteFiltre() {
+  const zone = $("recherche-zone");
+  const select = $("filtre-combine");
+  const dansZone = zone.contains(document.activeElement);
+  const rechercheEnCours = motCherche.trim().length > 0;
+  const filtreActif = select.value !== "defaut";
+  select.hidden = !(dansZone || rechercheEnCours || filtreActif);
+}
+
+$("recherche").addEventListener("focus", majVisibiliteFiltre);
+$("recherche").addEventListener("click", majVisibiliteFiltre);
+$("recherche").addEventListener("input", (e) => {
+  motCherche = e.target.value;
+  afficher();
+  majVisibiliteFiltre();
+});
+$("recherche").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.target.blur();
+    majVisibiliteFiltre();
+  }
+});
+$("filtre-combine").addEventListener("focus", majVisibiliteFiltre);
+$("filtre-combine").addEventListener("change", (e) => {
+  const val = e.target.value;
+  if (val.startsWith("taille:")) {
+    tailleActive = val.slice(7);
+    triActif = "defaut";
+  } else {
+    tailleActive = "Toutes";
+    triActif = val;
+  }
+  afficher();
+  majVisibiliteFiltre();
+});
+document.addEventListener("focusout", () => setTimeout(majVisibiliteFiltre, 120));
+document.addEventListener("click", (e) => {
+  if (!$("recherche-zone").contains(e.target)) majVisibiliteFiltre();
+});
+
+/* ---------- Panier (mémorisé sur le téléphone du visiteur) ---------- */
+const CLE_PANIER = "panier-" + numeroWA();
+let panier = {};
+try { panier = JSON.parse(localStorage.getItem(CLE_PANIER) || "{}") || {}; } catch (e) { panier = {}; }
+const sauverPanier = () => { try { localStorage.setItem(CLE_PANIER, JSON.stringify(panier)); } catch (e) {} };
+
+function lignesPanier() {
+  return PRODUITS.filter((p) => !p.epuise && panier[p.id] > 0).map((p) => ({ p, q: panier[p.id] }));
+}
+function ajouterAuPanier(p) {
+  panier[p.id] = Math.min(99, (panier[p.id] || 0) + 1);
+  sauverPanier(); majPanier();
+}
+function changerQuantite(id, delta) {
+  const q = (panier[id] || 0) + delta;
+  if (q <= 0) delete panier[id]; else panier[id] = Math.min(99, q);
+  sauverPanier(); majPanier();
+}
+
+function messagePanier(lignes) {
+  const total = lignes.reduce((s, { p, q }) => s + p.prix * q, 0);
+  return "Bonjour, je voudrais commander les produits suivants :\n\n" +
+    lignes.map(({ p, q }, i) =>
+      (i + 1) + ". " + p.nom + (q > 1 ? " (x" + q + ")" : "") + " – " + prixTexte(p.prix * q) + "\nLien : " + lienProduit(p)
+    ).join("\n\n") +
+    "\n\nTotal : " + prixTexte(total) + ".\nPouvez-vous me confirmer la disponibilité et les détails de la livraison ?";
+}
+
+function rendrePanier() {
+  const lignes = lignesPanier();
+  $("panier-vide").hidden = lignes.length > 0;
+  $("panier-pied").hidden = lignes.length === 0;
+  $("panier-liste").hidden = lignes.length === 0;
+
+  $("panier-liste").replaceChildren(...lignes.map(({ p, q }) => {
+    const li = document.createElement("li");
+    li.className = "ligne";
+    const mini = document.createElement("div");
+    mini.className = "mini";
+    if (p.image) {
+      const img = document.createElement("img");
+      img.src = srcImage(p); img.alt = ""; img.loading = "lazy";
+      img.onerror = () => img.remove();
+      mini.appendChild(img);
+    }
+    const corps = document.createElement("div");
+    const nom = document.createElement("p");
+    nom.className = "nom";
+    nom.textContent = p.nom;
+    const prix = document.createElement("p");
+    prix.className = "prix";
+    prix.textContent = formaterPrix(p.prix);
+
+    const bas = document.createElement("div");
+    bas.className = "ligne-bas";
+    const qte = document.createElement("div");
+    qte.className = "qte";
+    const moins = document.createElement("button");
+    moins.type = "button"; moins.textContent = "−"; moins.setAttribute("aria-label", "Retirer un exemplaire de " + p.nom);
+    moins.onclick = () => changerQuantite(p.id, -1);
+    const nb = document.createElement("span");
+    nb.textContent = q;
+    const plus = document.createElement("button");
+    plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", "Ajouter un exemplaire de " + p.nom);
+    plus.onclick = () => changerQuantite(p.id, 1);
+    qte.append(moins, nb, plus);
+    const retirer = document.createElement("button");
+    retirer.type = "button"; retirer.className = "lien-texte"; retirer.textContent = "Retirer";
+    retirer.onclick = () => changerQuantite(p.id, -q);
+    bas.append(qte, retirer);
+
+    corps.append(nom, prix, bas);
+    li.append(mini, corps);
+    return li;
+  }));
+
+  const total = lignes.reduce((s, { p, q }) => s + p.prix * q, 0);
+  $("panier-total").textContent = formaterPrix(total);
+  if (lignes.length) $("panier-commander").href = lienWhatsApp(messagePanier(lignes));
+}
+
+function majPanier() {
+  const n = lignesPanier().reduce((s, l) => s + l.q, 0);
+  const badge = $("badge-panier");
+  badge.hidden = n === 0;
+  $("nb-panier").textContent = n > 0 ? n : "";
+  const voir = $("m-voir-panier");
+  voir.hidden = n === 0;
+  voir.textContent = n > 0 ? "Voir mon panier (" + n + ")" : "";
+  if ($("panier").open) rendrePanier();
+}
+
+$("btn-panier").onclick = () => { rendrePanier(); ouvrirDialog($("panier")); };
+$("m-voir-panier").onclick = () => { rendrePanier(); ouvrirDialog($("panier")); };
+$("panier-vider").onclick = () => { panier = {}; sauverPanier(); majPanier(); };
+
+/* ---------- Partage ----------
+   On ouvre TOUJOURS notre propre fenêtre (WhatsApp, copier le lien, autres applications),
+   sur téléphone comme sur ordinateur. Le partage natif du téléphone n'est qu'une option :
+   certains navigateurs mobiles répondent « ok » sans rien afficher, ce qui rendait le bouton muet. */
+let partageDonnees = null;
+
+function partageNatifPossible() {
+  if (typeof navigator.share !== "function") return false;
+  if (/; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok/i.test(navigator.userAgent)) return false;
+  try {
+    if (typeof navigator.canShare === "function" && !navigator.canShare({ url: "https://example.com/" })) return false;
+  } catch (e) {}
+  return true;
+}
+
+function partager(titre, texte, lien) {
+  partageDonnees = { titre: String(titre), texte: String(texte), lien: String(lien) };
+  const wa = "https://wa.me/?text=" + encodeURIComponent(texte + "\n" + lien);
+  const dlg = $("partage");
+  if (typeof dlg.showModal !== "function") { window.open(wa, "_blank", "noopener"); return; }
+  $("partage-titre").textContent = titre;
+  $("partage-texte").textContent = texte;
+  $("partage-lien").value = lien;
+  $("partage-wa").href = wa;
+  $("partage-copier").textContent = "Copier le lien";
+  $("partage-info").textContent = "";
+  $("partage-natif").hidden = !partageNatifPossible();
+  if (dlg.open) dlg.close();
+  ouvrirDialog(dlg);
+}
+
+$("partage-natif").onclick = async () => {
+  const d = partageDonnees;
+  if (!d) return;
+  try {
+    await navigator.share({ title: d.titre, text: d.texte, url: d.lien });
+  } catch (e) {
+    if (!e || e.name !== "AbortError") {
+      $("partage-info").textContent = "Cette option n'est pas disponible sur ce navigateur. Utilisez WhatsApp ou copiez le lien.";
+    }
+  }
+};
+
+$("partage-copier").onclick = async () => {
+  const champ = $("partage-lien");
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(champ.value); ok = true; }
+  } catch (e) {}
+  if (!ok) {
+    try {
+      champ.focus();
+      champ.select();
+      champ.setSelectionRange(0, champ.value.length);
+      ok = document.execCommand("copy");
+    } catch (e) {}
+  }
+  $("partage-copier").textContent = ok ? "Lien copié ✓" : "Copier le lien";
+  $("partage-info").textContent = ok ? "" : "Copie impossible : touchez longuement le lien ci-dessous pour le copier.";
+};
+$("partage-lien").addEventListener("click", (e) => { e.target.select(); e.target.setSelectionRange(0, e.target.value.length); });
+
+$("partager-cat").onclick = (e) => {
+  e.preventDefault();
+  if (categorieActive === "Tous") {
+    partager("Partager le catalogue", "Découvrez le catalogue de " + BOUTIQUE.nom + " :", lienCategorie("Tous"));
+  } else {
+    partager("Partager cette catégorie", "Découvrez « " + categorieActive + " » chez " + BOUTIQUE.nom + " :", lienCategorie(categorieActive));
+  }
+};
+
+/* ---------- Fiche produit (fenêtre) ---------- */
+let produitOuvert = null;
+
+function similaires(p) {
+  const autres = PRODUITS.filter((x) => x.id !== p.id);
+  const triDispo = (a, b) => Number(a.epuise) - Number(b.epuise);
+  const memes = autres.filter((x) => x.categorie === p.categorie).sort(triDispo);
+  const reste = autres.filter((x) => x.categorie !== p.categorie).sort(triDispo);
+  return [...memes, ...reste].slice(0, 4);
+}
+
+function ouvrirProduit(p) {
+  produitOuvert = p;
+  if (/^https?:$/i.test(location.protocol)) {
+    try {
+      const url = new URL(location.href);
+      url.hash = "";
+      url.searchParams.set("produit", p.id);
+      history.replaceState(null, "", url.pathname + url.search);
+    } catch (e) {}
+  }
+
+  $("m-nom").textContent = p.nom;
+  $("m-prix").textContent = formaterPrix(p.prix);
+  $("m-desc").textContent = p.description || "";
+  const cat = $("m-cat");
+  cat.textContent = p.categorie;
+  cat.href = "#categorie=" + slug(p.categorie);
+  cat.onclick = (e) => {
+    e.preventDefault();
+    categorieActive = p.categorie;
+    $("modal").close();
+    majURL();
+    afficher();
+    $("collection").scrollIntoView();
+  };
+  $("m-photo").replaceChildren(creerPhoto(p, true, false));
+  $("m-actions").replaceChildren(creerActions(p, "modal"));
+
+  const liste = similaires(p);
+  $("m-sim").hidden = liste.length === 0;
+  $("m-sim-liste").replaceChildren(...liste.map((s) => {
+    const li = document.createElement("li");
+    li.className = "sim-item" + (s.epuise ? " epuise" : "");
+    const lien = creerPhotoLien(s, false, false);
+    const nom = document.createElement("p");
+    nom.className = "nom";
+    nom.textContent = s.nom;
+    const prix = document.createElement("p");
+    prix.className = "prix";
+    prix.textContent = formaterPrix(s.prix);
+    li.append(lien, nom, prix);
+    return li;
+  }));
+
+  ouvrirDialog($("modal"));
+  $("modal").scrollTop = 0;
+}
+
+$("m-partager").onclick = () => {
+  if (!produitOuvert) return;
+  const p = produitOuvert;
+  partager("Partager ce produit", "Découvrez " + p.nom + " (" + prixTexte(p.prix) + ") chez " + BOUTIQUE.nom + " :", lienProduit(p));
+};
+
+$("modal").addEventListener("close", () => {
+  produitOuvert = null;
+  majURL();
+});
+
+/* ---------- Navigation par adresse (?produit=… / #produit=… et ?categorie=… / #categorie=…) ---------- */
+function routeur(initial) {
+  const params = new URLSearchParams(location.search);
+  let prodParam = params.get("produit");
+  let catParam = params.get("categorie");
+
+  if (!prodParam && !catParam && location.hash) {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) {}
+    const m = h.match(/^(produit|categorie)=(.*)$/);
+    if (m && m[1] === "produit") prodParam = m[2];
+    if (m && m[1] === "categorie") catParam = m[2];
+  }
+
+  const modal = $("modal");
+
+  if (prodParam) {
+    const id = prodParam.replace(/[.,;:!?)]+$/, "");
+    const p = PRODUITS.find((x) => x.id === id || slug(x.nom) === slug(id));
+    if (p) { ouvrirProduit(p); return; }
+    majURL();
+    return;
+  }
+  const modalEtaitOuverte = modal.open;
+  if (modalEtaitOuverte) modal.close();
+
+  if (catParam) {
+    const nom = categories.find((c) => c !== "Tous" && slug(c) === slug(catParam));
+    if (nom) {
+      categorieActive = nom;
+      afficher();
+      if (initial || modalEtaitOuverte) setTimeout(() => $("collection").scrollIntoView(), 0);
+    }
+  }
+}
+
+/* ---------- Carrousel « Nouveautés » ---------- */
+let minuteur = null;
+
+function creerSlide(p, i) {
+  const slide = document.createElement("li");
+  slide.className = "slide" + (p.epuise ? " epuise" : "");
+  slide.setAttribute("role", "group");
+  slide.setAttribute("aria-roledescription", "diapositive");
+  const legende = document.createElement("div");
+  legende.className = "legende";
+  const nom = document.createElement("span");
+  nom.className = "nom";
+  nom.textContent = p.nom;
+  const prix = document.createElement("span");
+  prix.className = "prix";
+  prix.textContent = formaterPrix(p.prix);
+  legende.append(nom, prix);
+  slide.append(creerPhotoLien(p, i === 0, true), legende, creerActions(p, "carte"));
+  return slide;
+}
+
+function construireCarrousel() {
+  let phares = PRODUITS.filter((p) => p.nouveau && !p.epuise);
+  if (!phares.length) phares = PRODUITS.filter((p) => !p.epuise).slice(0, 5);
+  phares = phares.slice(0, 6);
+  const zone = $("carrousel");
+  if (!phares.length) { zone.hidden = true; return; }
+
+  const total = phares.length;
+  const piste = $("piste");
+  const compteur = $("compteur");
+
+  if (total < 2) {
+    piste.replaceChildren(...phares.map(creerSlide));
+    zone.hidden = false;
+    $("ctrl").hidden = true;
+    return;
+  }
+
+  // Clones aux extrémités : [clone dernier] + [1..N] + [clone premier] pour défilement infini fluide
+  const cloneDebut = creerSlide(phares[total - 1], total - 1);
+  cloneDebut.setAttribute("aria-hidden", "true");
+  const cloneFin = creerSlide(phares[0], 0);
+  cloneFin.setAttribute("aria-hidden", "true");
+
+  piste.replaceChildren(cloneDebut, ...phares.map(creerSlide), cloneFin);
+  zone.hidden = false;
+  $("ctrl").hidden = false;
+
+  let indexPiste = 1; // 1..total sont les vrais slides; 0 = clone dernier; total+1 = clone premier
+  let sautEnCours = false;
+  let timerBoucle = null;
+
+  const sauterSansAnimation = (idx) => {
+    sautEnCours = true;
+    indexPiste = idx;
+    piste.style.scrollBehavior = "auto";
+    piste.style.scrollSnapType = "none";
+    piste.scrollLeft = idx * piste.clientWidth;
+    void piste.offsetWidth;
+    piste.style.scrollSnapType = "";
+    piste.style.scrollBehavior = "";
+    requestAnimationFrame(() => { sautEnCours = false; });
+  };
+
+  const indexReel = (idx) => ((idx - 1) % total + total) % total;
+  const maj = () => {
+    compteur.textContent = (indexReel(indexPiste) + 1) + " / " + total;
+  };
+
+  const verifierBoucle = () => {
+    if (sautEnCours) return;
+    if (indexPiste === 0) {
+      sauterSansAnimation(total);
+      maj();
+    } else if (indexPiste === total + 1) {
+      sauterSansAnimation(1);
+      maj();
+    }
+  };
+
+  const allerPiste = (idx) => {
+    clearTimeout(timerBoucle);
+    // Si l'utilisateur clique vite pendant qu'on est encore sur un clone, on recale instantanément avant d'avancer
+    if (indexPiste === total + 1) {
+      sauterSansAnimation(1);
+      idx = 2;
+    } else if (indexPiste === 0) {
+      sauterSansAnimation(total);
+      idx = total - 1;
+    }
+    indexPiste = Math.max(0, Math.min(total + 1, idx));
+    maj();
+    piste.scrollTo({ left: indexPiste * piste.clientWidth, behavior: reduit ? "auto" : "smooth" });
+    timerBoucle = setTimeout(verifierBoucle, reduit ? 20 : 480);
+  };
+
+  const arreter = () => { clearInterval(minuteur); minuteur = null; };
+
+  // Positionnement initial sur le 1er vrai produit (index 1)
+  requestAnimationFrame(() => {
+    sauterSansAnimation(1);
+    maj();
+  });
+
+  let attente = false;
+  piste.addEventListener("scroll", () => {
+    if (sautEnCours || attente) return;
+    attente = true;
+    requestAnimationFrame(() => {
+      attente = false;
+      const w = piste.clientWidth;
+      if (!w) return;
+      const pos = Math.round(piste.scrollLeft / w);
+      if (pos !== indexPiste) {
+        indexPiste = Math.max(0, Math.min(total + 1, pos));
+        maj();
+      }
+      clearTimeout(timerBoucle);
+      timerBoucle = setTimeout(verifierBoucle, 140);
+    });
+  }, { passive: true });
+
+  addEventListener("resize", () => {
+    if (piste.clientWidth) sauterSansAnimation(indexPiste);
+  }, { passive: true });
+
+  $("prec").onclick = () => { arreter(); allerPiste(indexPiste - 1); };
+  $("suiv").onclick = () => { arreter(); allerPiste(indexPiste + 1); };
+  ["pointerdown", "focusin", "touchstart"].forEach((ev) => zone.addEventListener(ev, arreter, { passive: true }));
+
+  if (!reduit) minuteur = setInterval(() => {
+    if (!document.hidden && !document.querySelector("dialog[open]")) allerPiste(indexPiste + 1);
+  }, 5000);
+}
+
+/* ---------- Effet parallaxe (léger, uniquement en haut de page) ---------- */
+function activerParallax() {
+  if (reduit) return;
+  const couches = [...document.querySelectorAll("[data-v]")];
+  const hero = $("nouveautes");
+  let attente = false;
+  const bouger = () => {
+    attente = false;
+    const y = window.scrollY;
+    if (y > hero.offsetHeight + 100) return;
+    couches.forEach((el) => { el.style.transform = "translate3d(0," + (y * el.dataset.v).toFixed(1) + "px,0)"; });
+  };
+  addEventListener("scroll", () => {
+    if (!attente) { attente = true; requestAnimationFrame(bouger); }
+  }, { passive: true });
+}
+
+/* ---------- Lecture du tableur Google (format CSV) ---------- */
+function lireCSV(t) {
+  const lignes = []; let ligne = [], cell = "", entre = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (entre) {
+      if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else entre = false; }
+      else cell += c;
+    } else if (c === '"') entre = true;
+    else if (c === ",") { ligne.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && t[i + 1] === "\n") i++;
+      ligne.push(cell); cell = ""; lignes.push(ligne); ligne = [];
+    } else cell += c;
+  }
+  if (cell || ligne.length) { ligne.push(cell); lignes.push(ligne); }
+  return lignes;
+}
+
+async function demarrer() {
+  if (BOUTIQUE.feuille) {
+    try {
+      const rep = await fetch(BOUTIQUE.feuille, { cache: "no-store" });
+      if (!rep.ok) throw new Error("tableur inaccessible");
+      const lignes = lireCSV(await rep.text());
+      const entetes = lignes.shift().map((h) => nettoyer(h.trim()));
+      const oui = (v) => ["oui", "true", "vrai", "x", "1"].includes(nettoyer(v || ""));
+      PRODUITS = lignes
+        .filter((l) => l.some((c) => c.trim()))
+        .map((l) => {
+          const o = {};
+          entetes.forEach((h, i) => { o[h] = (l[i] || "").trim(); });
+          return {
+            nom: o.nom,
+            prix: Number(String(o.prix).replace(/\D/g, "")),
+            categorie: o.categorie || "Autres",
+            taille: o.taille || "",
+            description: o.description,
+            image: o.image,
+            epuise: oui(o.epuise),
+            nouveau: oui(o.nouveau)
+          };
+        })
+        .filter((p) => p.nom);
+    } catch (e) {
+      $("aucun").textContent = "Impossible de charger les produits. Vérifiez votre connexion puis rechargez la page.";
+      $("aucun").hidden = false;
+      return;
+    }
+  }
+  preparer();
+  construireCategories();
+  construireCarrousel();
+  afficher();
+  majPanier();
+  routeur(true);
+  addEventListener("hashchange", () => routeur(false));
+  addEventListener("popstate", () => routeur(false));
+}
+
+activerParallax();
+demarrer();
+</script>
+</body>
+</html>
