@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration Catalogue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fond: #f8f6f2;
+      --surface: #ffffff;
+      --texte: #1c1917;
+      --texte-doux: #68635d;
+      --primaire: #d6c5ab;
+      --primaire-hover: #c8b393;
+      --primaire-texte: #1c1917;
+      --danger: #b91c1c;
+      --bordure: #e6e0d6;
+      --rayon: 12px;
+      --esp-1: 8px;
+      --esp-2: 16px;
+      --esp-3: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--esp-3) var(--esp-2);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--fond);
+      color: var(--texte);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    .entete-admin {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: var(--esp-3);
+    }
+
+    .entete-admin h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sous-titre {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--texte-doux);
+    }
+
+    .carte-bloc {
+      background: var(--surface);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      padding: var(--esp-3);
+      margin-bottom: var(--esp-3);
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+    }
+
+    .carte-bloc h2 {
+      margin: 0 0 var(--esp-2);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .onglets {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: #efeae1;
+      border-radius: var(--rayon);
+      margin-bottom: var(--esp-3);
+    }
+
+    .onglet-btn {
+      flex: 1;
+      min-height: 44px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--texte-doux);
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.925rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .onglet-btn:hover {
+      color: var(--texte);
+    }
+
+    .onglet-btn[aria-selected="true"] {
+      background: var(--primaire);
+      color: var(--primaire-texte);
+      border-color: #c5b192;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+    }
+
+    .champ {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: var(--esp-2);
+    }
+
+    .champ label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--texte);
+    }
+
+    .champ input,
+    .champ textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fcfbf9;
+      color: var(--texte);
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .champ input:focus,
+    .champ textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #b79f7c;
+      box-shadow: 0 0 0 3px rgba(214, 197, 171, 0.35);
+    }
+
+    .champ textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .champ-mdp {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .champ-mdp input {
+      padding-right: 48px;
+    }
+
+    .toggle-mdp {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: var(--texte-doux);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-mdp:hover {
+      background: #f1ede6;
+      color: var(--texte);
+    }
+
+    .grille-champs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--esp-2);
+    }
+
+    @media (min-width: 560px) {
+      .grille-champs {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grille-champs .champ {
+        margin-bottom: 0;
+      }
+      .grille-champs {
+        margin-bottom: var(--esp-2);
+      }
+    }
+
+    .apercu-img {
+      width: 120px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--bordure);
+      display: none;
+      margin-top: var(--esp-1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn--primaire {
+      background: var(--primaire);
+      color: var(--primaire-texte);
+      border-color: #c5b192;
+      width: 100%;
+    }
+
+    .btn--primaire:hover:not(:disabled) {
+      background: var(--primaire-hover);
+    }
+
+    .btn--secondaire {
+      background: #f6f3ed;
+      color: var(--texte);
+      border-color: var(--bordure);
+    }
+
+    .btn--secondaire:hover:not(:disabled) {
+      background: #ece6dc;
+    }
+
+    .btn--danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn--danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn--compact {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+
+    .feedback {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: var(--esp-2);
+      display: none;
+      font-weight: 500;
+      font-size: 0.925rem;
+    }
+
+    .feedback.is-ok {
+      display: block;
+      background: #f5efe4;
+      color: #4a3b24;
+      border: 1px solid #d6c5ab;
+    }
+
+    .feedback.is-err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .liste-produits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ligne-produit {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--esp-2);
+      padding: 14px;
+      background: #fcfbf9;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .ligne-produit:hover {
+      background: #ffffff;
+      border-color: #d2c8b8;
+    }
+
+    .ligne-produit__gauche {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ligne-produit__gauche img {
+      width: 58px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ece7df;
+      border: 1px solid var(--bordure);
+    }
+
+    .badge-statut {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 5px;
+    }
+
+    .badge-statut--dispo {
+      background: #efe6d6;
+      color: #5c4829;
+    }
+
+    .badge-statut--epuise {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .ligne-produit__actions {
+      display: flex;
+      gap: var(--esp-1);
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="entete-admin">
+      <div>
+        <h1>Gestion du catalogue</h1>
+        <p class="sous-titre">Espace commerçant · La Chapelle de la Sape</p>
+      </div>
+      <button id="logoutBtn" type="button" class="btn btn--secondaire btn--compact" style="display: none;">Déconnexion</button>
+    </header>
+
+    <div id="feedbackBox" class="feedback" role="status" aria-live="polite"></div>
+
+    <!-- Écran de connexion commerçant (Supabase Auth) -->
+    <section id="loginSection" class="carte-bloc" style="max-width: 460px; margin-inline: auto;">
+      <h2>Connexion commerçant</h2>
+      <form id="loginForm">
+        <div class="champ">
+          <label for="emailInput">Adresse e-mail</label>
+          <input id="emailInput" type="email" required autocomplete="email" placeholder="boutique@exemple.com" />
+        </div>
+        <div class="champ">
+          <label for="passcodeInput">Mot de passe</label>
+          <div class="champ-mdp">
+            <input id="passcodeInput" type="password" required autocomplete="current-password" placeholder="Entrez votre mot de passe" />
+            <button type="button" id="togglePasswordBtn" class="toggle-mdp" aria-label="Afficher le mot de passe" title="Afficher / masquer le mot de passe">
+              <svg id="eyeIconShow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eyeIconHide" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                <line x1="2" x2="22" y1="2" y2="22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn--primaire">Se connecter</button>
+      </form>
+    </section>
+
+    <!-- Zone authentifiée -->
+    <div id="adminWorkspace" style="display: none;">
+      <div class="onglets" role="tablist">
+        <button id="tabAjouter" type="button" class="onglet-btn" role="tab" aria-selected="true">Ajouter un produit</button>
+        <button id="tabGerer" type="button" class="onglet-btn" role="tab" aria-selected="false">Gérer les produits</button>
+      </div>
+
+      <!-- Onglet 1 : Ajouter un produit -->
+      <section id="panelAjouter" class="carte-bloc" role="tabpanel">
+        <h2>Nouveau produit</h2>
+        <form id="formAjoutProduit">
+          <div class="champ">
+            <label for="nomProduit">Nom du produit</label>
+            <input id="nomProduit" name="nom" type="text" required placeholder="Ex. : Montre Quartz Cuir" />
+          </div>
+          <div class="grille-champs">
+            <div class="champ">
+              <label for="prixProduit">Prix (en FCFA)</label>
+              <input id="prixProduit" name="prix" type="number" min="0" step="1" inputmode="numeric" required placeholder="Ex. : 18000" />
+            </div>
+            <div class="champ">
+              <label for="categorieProduit">Catégorie</label>
+              <input id="categorieProduit" name="categorie" type="text" required placeholder="Ex. : Montres" />
+            </div>
+          </div>
+          <div class="champ">
+            <label for="tailleProduit">Taille (optionnel)</label>
+            <input id="tailleProduit" name="taille" type="text" placeholder="Ex. : 42, M, L..." />
+          </div>
+          <div class="champ">
+            <label for="descriptionProduit">Description</label>
+            <textarea id="descriptionProduit" name="description" required placeholder="Décrivez brièvement le produit..."></textarea>
+          </div>
+          <div class="champ">
+            <label for="photoProduit">Photo du produit</label>
+            <input id="photoProduit" name="photo" type="file" accept="image/*" required />
+            <img id="apercuPhoto" class="apercu-img" alt="Aperçu du produit sélectionné" />
+          </div>
+          <button id="submitAjoutBtn" type="submit" class="btn btn--primaire">Publier le produit</button>
+        </form>
+      </section>
+
+      <!-- Onglet 2 : Gérer les produits existants -->
+      <section id="panelGerer" class="carte-bloc" role="tabpanel" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <h2 style="margin: 0;">Produits existants</h2>
+          <button id="rafraichirBtn" type="button" class="btn btn--secondaire btn--compact">Actualiser</button>
+        </div>
+        <div id="listeProduitsAdmin" class="liste-produits"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://vjueogxejtxdxhdzllvp.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_MTHlL88aC4Y0KaR7k_NdDw_AEzDBxb4";
+    const BOUTIQUE_SLUG = "la-chapelle-de-la-sape";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const loginSection = document.getElementById("loginSection");
+    const adminWorkspace = document.getElementById("adminWorkspace");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const photoInput = document.getElementById("photoProduit");
+    const apercuPhoto = document.getElementById("apercuPhoto");
+    const listeProduitsAdmin = document.getElementById("listeProduitsAdmin");
+
+    function afficherMessage(texte, type = "ok") {
+      feedbackBox.textContent = texte;
+      feedbackBox.className = `feedback ${type === "ok" ? "is-ok" : "is-err"}`;
+    }
+
+    function masquerMessage() {
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+    }
+
+    // Afficher / masquer le mot de passe
+    const passcodeInput = document.getElementById("passcodeInput");
+    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+    const eyeIconShow = document.getElementById("eyeIconShow");
+    const eyeIconHide = document.getElementById("eyeIconHide");
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const estMasque = passcodeInput.type === "password";
+      passcodeInput.type = estMasque ? "text" : "password";
+      eyeIconShow.style.display = estMasque ? "none" : "block";
+      eyeIconHide.style.display = estMasque ? "block" : "none";
+      togglePasswordBtn.setAttribute("aria-label", estMasque ? "Masquer le mot de passe" : "Afficher le mot de passe");
+    });
+
+    // Vérification de la session Supabase Auth
+    async function verifierSession() {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) {
+        afficherMessage("Erreur de session : " + error.message, "err");
+        return;
+      }
+
+      if (session) {
+        loginSection.style.display = "none";
+        adminWorkspace.style.display = "block";
+        logoutBtn.style.display = "inline-flex";
+        await chargerProduitsAdmin();
+      } else {
+        loginSection.style.display = "block";
+        adminWorkspace.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginSubmitBtn");
+      const email = document.getElementById("emailInput").value.trim();
+      const password = passcodeInput.value;
+
+      if (!email || !password) return;
+
+      btn.disabled = true;
+      btn.textContent = "Connexion en cours...";
+      masquerMessage();
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = "Se connecter";
+
+      if (error) {
+        afficherMessage("Connexion refusée : " + error.message, "err");
+        return;
+      }
+
+      await verifierSession();
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      masquerMessage();
+      await verifierSession();
+    });
+
+    // Bascule d'onglets
+    const tabAjouter = document.getElementById("tabAjouter");
+    const tabGerer = document.getElementById("tabGerer");
+    const panelAjouter = document.getElementById("panelAjouter");
+    const panelGerer = document.getElementById("panelGerer");
+
+    tabAjouter.addEventListener("click", () => {
+      tabAjouter.setAttribute("aria-selected", "true");
+      tabGerer.setAttribute("aria-selected", "false");
+      panelAjouter.style.display = "block";
+      panelGerer.style.display = "none";
+    });
+
+    tabGerer.addEventListener("click", () => {
+      tabGerer.setAttribute("aria-selected", "true");
+      tabAjouter.setAttribute("aria-selected", "false");
+      panelGerer.style.display = "block";
+      panelAjouter.style.display = "none";
+      chargerProduitsAdmin();
+    });
+
+    // Aperçu local avant envoi
+    photoInput.addEventListener("change", () => {
+      const fichier = photoInput.files?.[0];
+      if (!fichier) {
+        apercuPhoto.style.display = "none";
+        apercuPhoto.src = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        apercuPhoto.src = reader.result;
+        apercuPhoto.style.display = "block";
+      };
+      reader.readAsDataURL(fichier);
+    });
+
+    // Action CREATE vers Supabase Storage + Table produits
+    document.getElementById("formAjoutProduit").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitAjoutBtn");
+      const fichier = photoInput.files?.[0];
+      if (!fichier) return;
+
+      btn.disabled = true;
+      btn.textContent = "Publication en cours...";
+      afficherMessage("Envoi de la photo et mise à jour du catalogue...", "ok");
+
+      try {
+        const ext = (fichier.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const cheminFichier = `${BOUTIQUE_SLUG}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("produits-images")
+          .upload(cheminFichier, fichier, { upsert: false });
+
+        if (uploadError) throw new Error("Erreur upload image : " + uploadError.message);
+
+        const { data: urlData } = supabase.storage
+          .from("produits-images")
+          .getPublicUrl(cheminFichier);
+
+        const { error: insertError } = await supabase
+          .from("produits")
+          .insert([{
+            boutique_slug: BOUTIQUE_SLUG,
+            nom: document.getElementById("nomProduit").value.trim(),
+            prix: Number(document.getElementById("prixProduit").value),
+            categorie: document.getElementById("categorieProduit").value.trim(),
+            taille: document.getElementById("tailleProduit").value.trim(),
+            description: document.getElementById("descriptionProduit").value.trim(),
+            image_url: urlData.publicUrl,
+            epuise: false
+          }]);
+
+        if (insertError) throw new Error("Erreur d'enregistrement : " + insertError.message);
+
+        e.target.reset();
+        apercuPhoto.style.display = "none";
+        apercuPhoto.src = "";
+        afficherMessage("Produit publié avec succès sur le catalogue.", "ok");
+      } catch (err) {
+        afficherMessage(err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publier le produit";
+      }
+    });
+
+    // Chargement des produits depuis Supabase
+    async function chargerProduitsAdmin() {
+      listeProduitsAdmin.innerHTML = `<p style="color: var(--texte-doux); margin: 0;">Chargement de la liste...</p>`;
+      try {
+        const { data: produits, error } = await supabase
+          .from("produits")
+          .select("*")
+          .eq("boutique_slug", BOUTIQUE_SLUG)
+          .order("created_at", { ascending: false });
+
+        if (error) throw new Error("Impossible de charger les produits : " + error.message);
+
+        if (!produits || !produits.length) {
+          listeProduitsAdmin.innerHTML = `<p style="color: var(--texte-doux); margin: 0;">Aucun produit enregistré pour l'instant.</p>`;
+          return;
+        }
+
+        listeProduitsAdmin.innerHTML = produits.map((p) => {
+          const estDispo = !p.epuise;
+          return `
+            <div class="ligne-produit">
+              <div class="ligne-produit__gauche">
+                <img src="${p.image_url || ""}" alt="${p.nom || ""}" onerror="this.style.visibility='hidden'" />
+                <div>
+                  <div style="font-weight: 700;">${p.nom}</div>
+                  <div style="font-size: 0.875rem; color: var(--texte-doux);">
+                    ${Number(p.prix || 0).toLocaleString("fr-FR")} FCFA · ${p.categorie || ""}${p.taille ? " · Taille " + p.taille : ""}
+                  </div>
+                  <span class="badge-statut ${estDispo ? "badge-statut--dispo" : "badge-statut--epuise"}">
+                    ${estDispo ? "Disponible" : "Épuisé"}
+                  </span>
+                </div>
+              </div>
+              <div class="ligne-produit__actions">
+                <button type="button" class="btn btn--secondaire btn--compact" data-action="toggle" data-id="${p.id}" data-epuise="${estDispo}">
+                  ${estDispo ? "Marquer épuisé" : "Remettre en stock"}
+                </button>
+                <button type="button" class="btn btn--danger btn--compact" data-action="delete" data-id="${p.id}" data-nom="${String(p.nom || "").replace(/"/g, "&quot;")}" data-url="${p.image_url || ""}">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        listeProduitsAdmin.innerHTML = `<p style="color: var(--danger); margin: 0;">${err.message}</p>`;
+      }
+    }
+
+    // Délégation des actions (bascule stock et suppression)
+    listeProduitsAdmin.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "toggle") {
+        const marquerEpuise = btn.dataset.epuise === "true";
+        btn.disabled = true;
+        try {
+          const { error } = await supabase
+            .from("produits")
+            .update({ epuise: marquerEpuise })
+            .eq("id", id);
+
+          if (error) throw new Error("Mise à jour impossible : " + error.message);
+
+          afficherMessage("Statut de disponibilité mis à jour.", "ok");
+          await chargerProduitsAdmin();
+        } catch (err) {
+          afficherMessage(err.message, "err");
+          btn.disabled = false;
+        }
+      }
+
+      if (action === "delete") {
+        const nom = btn.dataset.nom || "ce produit";
+        const imageUrl = btn.dataset.url || "";
+        const confirme = window.confirm(`Supprimer définitivement « ${nom} » ?`);
+        if (!confirme) return;
+
+        btn.disabled = true;
+        try {
+          const { error } = await supabase
+            .from("produits")
+            .delete()
+            .eq("id", id);
+
+          if (error) throw new Error("Suppression impossible : " + error.message);
+
+          // Tentative de nettoyage de l'image dans Storage si elle vient du bucket produits-images
+          const marqueur = "/storage/v1/object/public/produits-images/";
+          if (imageUrl.includes(marqueur)) {
+            const cheminStorage = decodeURIComponent(imageUrl.split(marqueur)[1] || "");
+            if (cheminStorage) {
+              await supabase.storage.from("produits-images").remove([cheminStorage]);
+            }
+          }
+
+          afficherMessage(`Produit « ${nom} » supprimé.`, "ok");
+          await chargerProduitsAdmin();
+        } catch (err) {
+          afficherMessage(err.message, "err");
+          btn.disabled = false;
+        }
+      }
+    });
+
+    document.getElementById("rafraichirBtn").addEventListener("click", chargerProduitsAdmin);
+    verifierSession();
+  </script>
+</body>
+</html>
