@@ -519,7 +519,7 @@ const lienCategorie = (nom) => nom === "Tous" ? lienBase() : lienBase() + "?cate
 /* Message envoyé au vendeur quand on clique sur « Commander » */
 const messageCommande = (p) =>
   "Bonjour, je voudrais acheter le produit " + p.nom + " au prix de " + prixTexte(p.prix) +
-  ".\nVoici le lien du produit :\n" + lienProduit(p) + "\n\nPouvez-vous me confirmer la disponibilité et les détails de la livraison ?";
+  ".\nVoici le lien du produit :\n" + lienProduit(p) + "\n\nPouvez-vous me confirmer la disponibilité ?";
 
 /* ---------- En-tête ---------- */
 document.title = BOUTIQUE.nom;
